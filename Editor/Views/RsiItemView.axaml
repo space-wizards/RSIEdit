@@ -43,8 +43,8 @@
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="10">
                     <Label VerticalAlignment="Center">Folder: </Label>
-                    <TextBox DockPanel.Dock="Right" VerticalAlignment="Center" IsReadOnly="True"
-                             Text="{Binding SaveFolder, Mode=TwoWay}"/>
+                    <TextBox DockPanel.Dock="Right" VerticalAlignment="Center" IsReadOnly="True" Classes="readonly"
+                             Watermark="Not saved yet" Text="{Binding SaveFolder, Mode=TwoWay}"/>
                 </StackPanel>
             </StackPanel>
         </DockPanel>

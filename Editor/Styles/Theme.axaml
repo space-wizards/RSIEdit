@@ -286,6 +286,24 @@
         <Setter Property="Background" Value="{DynamicResource SlateDark}" />
     </Style>
 
+    <!-- Text that can be selected and copied, but not edited -->
+    <Style Selector="TextBox.readonly">
+        <Setter Property="Padding" Value="0 6" />
+        <Setter Property="CaretBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="TextBox.readonly /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="TextBox.readonly:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="TextBox.readonly:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
     <!-- The name of a state which looks like a label until it is edited -->
     <Style Selector="TextBox.name">
         <Setter Property="FontSize" Value="12" />
