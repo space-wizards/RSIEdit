@@ -5,6 +5,7 @@
              xmlns:vm="clr-namespace:Editor.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Editor.Views.RsiFramesView"
+             Classes="frames"
              x:DataType="vm:RsiFramesViewModel">
     <StackPanel Orientation="Horizontal" Spacing="24" Margin="12 0 0 0">
         <StackPanel Orientation="Vertical" IsVisible="{Binding ShowFull}">
