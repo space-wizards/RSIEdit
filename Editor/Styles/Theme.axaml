@@ -5,6 +5,7 @@
     Copied colors of the Nanotrasen stylesheet in Space Station 14.
     -->
     <Styles.Resources>
+        <!-- Dark blue, for buttons, text boxes and menus -->
         <Color x:Key="NavyBaseColor">#4f5376</Color>
         <Color x:Key="NavyElementColor">#424665</Color>
         <Color x:Key="NavyPressedColor">#363954</Color>
@@ -12,15 +13,6 @@
         <Color x:Key="NavyBackgroundColor">#2a2c45</Color>
         <Color x:Key="NavyLightColor">#363855</Color>
         <Color x:Key="NavyDarkColor">#1e2036</Color>
-        <Color x:Key="SlateBaseColor">#545562</Color>
-        <Color x:Key="SlateElementColor">#444551</Color>
-        <Color x:Key="SlateBackgroundColor">#252632</Color>
-        <Color x:Key="SlateLightColor">#343542</Color>
-        <Color x:Key="SlateDarkColor">#171823</Color>
-        <Color x:Key="GoldBaseColor">#a88b5e</Color>
-        <Color x:Key="GoldPressedColor">#83673c</Color>
-        <Color x:Key="GoldBackgroundColor">#71562a</Color>
-
         <SolidColorBrush x:Key="NavyBase" Color="{StaticResource NavyBaseColor}" />
         <SolidColorBrush x:Key="NavyElement" Color="{StaticResource NavyElementColor}" />
         <SolidColorBrush x:Key="NavyPressed" Color="{StaticResource NavyPressedColor}" />
@@ -28,15 +20,28 @@
         <SolidColorBrush x:Key="NavyBackground" Color="{StaticResource NavyBackgroundColor}" />
         <SolidColorBrush x:Key="NavyLight" Color="{StaticResource NavyLightColor}" />
         <SolidColorBrush x:Key="NavyDark" Color="{StaticResource NavyDarkColor}" />
+
+        <!-- Grey, for the window and its panels -->
+        <Color x:Key="SlateBaseColor">#545562</Color>
+        <Color x:Key="SlateElementColor">#444551</Color>
+        <Color x:Key="SlateBackgroundColor">#252632</Color>
+        <Color x:Key="SlateLightColor">#343542</Color>
+        <Color x:Key="SlateDarkColor">#171823</Color>
         <SolidColorBrush x:Key="SlateBase" Color="{StaticResource SlateBaseColor}" />
         <SolidColorBrush x:Key="SlateElement" Color="{StaticResource SlateElementColor}" />
         <SolidColorBrush x:Key="SlateBackground" Color="{StaticResource SlateBackgroundColor}" />
         <SolidColorBrush x:Key="SlateLight" Color="{StaticResource SlateLightColor}" />
         <SolidColorBrush x:Key="SlateDark" Color="{StaticResource SlateDarkColor}" />
+
+        <!-- Gold, for what is selected or focused -->
+        <Color x:Key="GoldBaseColor">#a88b5e</Color>
+        <Color x:Key="GoldPressedColor">#83673c</Color>
+        <Color x:Key="GoldBackgroundColor">#71562a</Color>
         <SolidColorBrush x:Key="GoldBase" Color="{StaticResource GoldBaseColor}" />
         <SolidColorBrush x:Key="GoldPressed" Color="{StaticResource GoldPressedColor}" />
         <SolidColorBrush x:Key="GoldBackground" Color="{StaticResource GoldBackgroundColor}" />
 
+        <!-- Buttons. Transparent as the button style further down draws its own shape -->
         <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
         <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Transparent" />
         <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Transparent" />
@@ -49,59 +54,74 @@
         <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White" />
         <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White" />
         <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#808080" />
+
+        <!-- The up and down buttons of number boxes, and other buttons that repeat -->
+        <SolidColorBrush x:Key="RepeatButtonBackground" Color="{StaticResource NavyElementColor}" />
+        <SolidColorBrush x:Key="RepeatButtonBackgroundPointerOver" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="RepeatButtonBackgroundPressed" Color="{StaticResource NavyPressedColor}" />
+        <SolidColorBrush x:Key="RepeatButtonBorderBrush" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="RepeatButtonBorderBrushPointerOver" Color="{StaticResource NavyBaseColor}" />
+
+        <!-- Text boxes -->
         <SolidColorBrush x:Key="TextControlBackground" Color="{StaticResource NavyBackgroundColor}" />
-        <SolidColorBrush x:Key="ComboBoxBackground" Color="{StaticResource NavyBackgroundColor}" />
         <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{StaticResource NavyLightColor}" />
-        <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{StaticResource NavyLightColor}" />
         <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{StaticResource NavyDarkColor}" />
-        <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{StaticResource NavyDarkColor}" />
         <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="{StaticResource SlateBackgroundColor}" />
-        <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="{StaticResource SlateBackgroundColor}" />
         <SolidColorBrush x:Key="TextControlBorderBrush" Color="{StaticResource NavyBaseColor}" />
         <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="{StaticResource NavyBaseColor}" />
-        <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="{StaticResource NavyBaseColor}" />
-        <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="{StaticResource NavyBaseColor}" />
-        <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="{StaticResource NavyBaseColor}" />
-        <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="{StaticResource NavyBaseColor}" />
-        <SolidColorBrush x:Key="ToolTipBorderBrush" Color="{StaticResource NavyBaseColor}" />
-        <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked" Color="{StaticResource NavyBaseColor}" />
-        <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver" Color="{StaticResource NavyBaseColor}" />
         <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{StaticResource GoldBaseColor}" />
-        <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="{StaticResource GoldBaseColor}" />
-        <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed" Color="{StaticResource GoldBaseColor}" />
         <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="{StaticResource SlateElementColor}" />
-        <SolidColorBrush x:Key="ComboBoxBorderBrushDisabled" Color="{StaticResource SlateElementColor}" />
         <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#808080" />
         <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#808080" />
         <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#808080" />
+        <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="{StaticResource GoldPressedColor}" />
+
+        <!-- Dropdowns, and the items in them -->
+        <SolidColorBrush x:Key="ComboBoxBackground" Color="{StaticResource NavyBackgroundColor}" />
+        <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{StaticResource NavyLightColor}" />
+        <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{StaticResource NavyDarkColor}" />
+        <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="{StaticResource SlateBackgroundColor}" />
+        <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="ComboBoxBorderBrushDisabled" Color="{StaticResource SlateElementColor}" />
+        <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="{StaticResource NavyBaseColor}" />
         <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="{StaticResource NavyBackgroundColor}" />
-        <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="{StaticResource NavyBackgroundColor}" />
         <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="{StaticResource NavyElementColor}" />
-        <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="{StaticResource NavyElementColor}" />
         <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="{StaticResource NavyPressedColor}" />
-        <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="{StaticResource NavyPressedColor}" />
         <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="{StaticResource GoldBaseColor}" />
         <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="{StaticResource GoldBaseColor}" />
         <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="{StaticResource GoldBaseColor}" />
         <SolidColorBrush x:Key="ComboBoxItemForegroundSelected" Color="{StaticResource SlateDarkColor}" />
         <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver" Color="{StaticResource SlateDarkColor}" />
         <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed" Color="{StaticResource SlateDarkColor}" />
+
+        <!-- Checkboxes -->
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed" Color="{StaticResource GoldBaseColor}" />
         <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUnchecked" Color="{StaticResource NavyBackgroundColor}" />
         <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedPointerOver" Color="{StaticResource NavyLightColor}" />
         <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="{StaticResource GoldBaseColor}" />
         <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="{StaticResource GoldBaseColor}" />
-        <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" Color="{StaticResource GoldBaseColor}" />
         <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="{StaticResource GoldPressedColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" Color="{StaticResource GoldBaseColor}" />
         <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="{StaticResource SlateDarkColor}" />
         <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="{StaticResource SlateDarkColor}" />
         <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="{StaticResource SlateDarkColor}" />
+
+        <!-- Menus -->
+        <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="{StaticResource NavyBackgroundColor}" />
+        <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="{StaticResource NavyElementColor}" />
+        <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="{StaticResource NavyPressedColor}" />
+
+        <!-- Tooltips -->
+        <SolidColorBrush x:Key="ToolTipBorderBrush" Color="{StaticResource NavyBaseColor}" />
         <SolidColorBrush x:Key="ToolTipBackground" Color="{StaticResource SlateDarkColor}" />
         <SolidColorBrush x:Key="ToolTipForeground" Color="White" />
-        <SolidColorBrush x:Key="RepeatButtonBackground" Color="{StaticResource NavyElementColor}" />
-        <SolidColorBrush x:Key="RepeatButtonBackgroundPointerOver" Color="{StaticResource NavyBaseColor}" />
-        <SolidColorBrush x:Key="RepeatButtonBorderBrush" Color="{StaticResource NavyBaseColor}" />
-        <SolidColorBrush x:Key="RepeatButtonBorderBrushPointerOver" Color="{StaticResource NavyBaseColor}" />
-        <SolidColorBrush x:Key="RepeatButtonBackgroundPressed" Color="{StaticResource NavyPressedColor}" />
+
+        <!-- Scroll bars -->
         <SolidColorBrush x:Key="ScrollBarPanningThumbBackground" Color="#59808080" />
         <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#808080" />
         <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="#a0a0a0" />
@@ -112,7 +132,7 @@
         <SolidColorBrush x:Key="ScrollBarBackground" Color="Transparent" />
         <SolidColorBrush x:Key="ScrollBarBackgroundPointerOver" Color="Transparent" />
 
-        <!-- Lists, whose selected rows are darker so that their text can stay white -->
+        <!-- Lists. Selected rows are darker so that their text can stay white -->
         <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush" Color="{StaticResource SlateDarkColor}" />
         <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumBrush" Color="{StaticResource SlateElementColor}" />
         <SolidColorBrush x:Key="SystemControlHighlightListLowBrush" Color="{StaticResource SlateElementColor}" />
@@ -120,14 +140,18 @@
         <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="{StaticResource GoldBackgroundColor}" />
         <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="{StaticResource GoldPressedColor}" />
         <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="{StaticResource GoldPressedColor}" />
+
+        <!-- Trees, which match lists -->
         <SolidColorBrush x:Key="TreeViewItemBackgroundPointerOver" Color="{StaticResource SlateElementColor}" />
         <SolidColorBrush x:Key="TreeViewItemBackgroundPressed" Color="{StaticResource SlateLightColor}" />
         <SolidColorBrush x:Key="TreeViewItemBackgroundSelected" Color="{StaticResource GoldBackgroundColor}" />
         <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPointerOver" Color="{StaticResource GoldPressedColor}" />
         <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPressed" Color="{StaticResource GoldPressedColor}" />
-        <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="{StaticResource GoldBaseColor}" />
-        <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="{StaticResource GoldPressedColor}" />
 
+        <!-- Everything else that Avalonia highlights -->
+        <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="{StaticResource GoldBaseColor}" />
+
+        <!-- Sizes, and square corners -->
         <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
         <CornerRadius x:Key="OverlayCornerRadius">0</CornerRadius>
         <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
