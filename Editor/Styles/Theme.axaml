@@ -1,11 +1,9 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:Editor.Controls">
-    <!--
-    Copied colors of the Nanotrasen stylesheet in Space Station 14.
-    -->
+    <!-- Copied colors of the Nanotrasen stylesheet in SS14. -->
     <Styles.Resources>
-        <!-- Dark blue, for buttons, text boxes and menus -->
+        <!-- Dark blue for buttons, text boxes, and menus -->
         <Color x:Key="NavyBaseColor">#4f5376</Color>
         <Color x:Key="NavyElementColor">#424665</Color>
         <Color x:Key="NavyPressedColor">#363954</Color>
@@ -21,7 +19,7 @@
         <SolidColorBrush x:Key="NavyLight" Color="{StaticResource NavyLightColor}" />
         <SolidColorBrush x:Key="NavyDark" Color="{StaticResource NavyDarkColor}" />
 
-        <!-- Grey, for the window and its panels -->
+        <!-- Grey for the window and its panels -->
         <Color x:Key="SlateBaseColor">#545562</Color>
         <Color x:Key="SlateElementColor">#444551</Color>
         <Color x:Key="SlateBackgroundColor">#252632</Color>
@@ -33,7 +31,7 @@
         <SolidColorBrush x:Key="SlateLight" Color="{StaticResource SlateLightColor}" />
         <SolidColorBrush x:Key="SlateDark" Color="{StaticResource SlateDarkColor}" />
 
-        <!-- Gold, for what is selected or focused -->
+        <!-- Gold for what is selected or focused -->
         <Color x:Key="GoldBaseColor">#a88b5e</Color>
         <Color x:Key="GoldPressedColor">#83673c</Color>
         <Color x:Key="GoldBackgroundColor">#71562a</Color>
@@ -55,7 +53,7 @@
         <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White" />
         <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#808080" />
 
-        <!-- The up and down buttons of number boxes, and other buttons that repeat -->
+        <!-- The up and down buttons of number boxes that repeat -->
         <SolidColorBrush x:Key="RepeatButtonBackground" Color="{StaticResource NavyElementColor}" />
         <SolidColorBrush x:Key="RepeatButtonBackgroundPointerOver" Color="{StaticResource NavyBaseColor}" />
         <SolidColorBrush x:Key="RepeatButtonBackgroundPressed" Color="{StaticResource NavyPressedColor}" />
@@ -76,7 +74,7 @@
         <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#808080" />
         <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="{StaticResource GoldPressedColor}" />
 
-        <!-- Dropdowns, and the items in them -->
+        <!-- Dropdowns and the items in them -->
         <SolidColorBrush x:Key="ComboBoxBackground" Color="{StaticResource NavyBackgroundColor}" />
         <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{StaticResource NavyLightColor}" />
         <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{StaticResource NavyDarkColor}" />
@@ -141,7 +139,7 @@
         <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="{StaticResource GoldPressedColor}" />
         <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="{StaticResource GoldPressedColor}" />
 
-        <!-- Trees, which match lists -->
+        <!-- Trees which match lists -->
         <SolidColorBrush x:Key="TreeViewItemBackgroundPointerOver" Color="{StaticResource SlateElementColor}" />
         <SolidColorBrush x:Key="TreeViewItemBackgroundPressed" Color="{StaticResource SlateLightColor}" />
         <SolidColorBrush x:Key="TreeViewItemBackgroundSelected" Color="{StaticResource GoldBackgroundColor}" />
@@ -151,7 +149,7 @@
         <!-- Everything else that Avalonia highlights -->
         <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="{StaticResource GoldBaseColor}" />
 
-        <!-- Sizes, and square corners -->
+        <!-- Sizes and square corners -->
         <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
         <CornerRadius x:Key="OverlayCornerRadius">0</CornerRadius>
         <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
