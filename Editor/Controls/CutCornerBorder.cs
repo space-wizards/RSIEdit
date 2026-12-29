@@ -5,26 +5,21 @@ using Avalonia.Media;
 namespace Editor.Controls;
 
 /// <summary>
-///     A border with its top right and bottom left corners cut off, like the buttons in Space Station 14.
-///     The outline follows the cuts.
+///     A border whose top right and bottom left corners are cut off, like the buttons in SS14.
 /// </summary>
 public class CutCornerBorder : Decorator
 {
+    private const double Cut = 4;
+
     public static readonly StyledProperty<IBrush?> BackgroundProperty =
         Border.BackgroundProperty.AddOwner<CutCornerBorder>();
 
     public static readonly StyledProperty<IBrush?> BorderBrushProperty =
         Border.BorderBrushProperty.AddOwner<CutCornerBorder>();
 
-    public static readonly StyledProperty<double> OutlineProperty =
-        AvaloniaProperty.Register<CutCornerBorder, double>(nameof(Outline), 1);
-
-    public static readonly StyledProperty<double> CutProperty =
-        AvaloniaProperty.Register<CutCornerBorder, double>(nameof(Cut), 4);
-
     static CutCornerBorder()
     {
-        AffectsRender<CutCornerBorder>(BackgroundProperty, BorderBrushProperty, OutlineProperty, CutProperty);
+        AffectsRender<CutCornerBorder>(BackgroundProperty, BorderBrushProperty);
     }
 
     public IBrush? Background
@@ -39,25 +34,10 @@ public class CutCornerBorder : Decorator
         set => SetValue(BorderBrushProperty, value);
     }
 
-    /// <summary>
-    ///     How thick the outline is.
-    /// </summary>
-    public double Outline
-    {
-        get => GetValue(OutlineProperty);
-        set => SetValue(OutlineProperty, value);
-    }
-
-    public double Cut
-    {
-        get => GetValue(CutProperty);
-        set => SetValue(CutProperty, value);
-    }
-
     public override void Render(DrawingContext context)
     {
-        var pen = BorderBrush == null || Outline <= 0 ? null : new Pen(BorderBrush, Outline);
-        var rect = new Rect(Bounds.Size).Deflate(pen == null ? 0 : Outline / 2);
+        var pen = BorderBrush == null ? null : new Pen(BorderBrush);
+        var rect = new Rect(Bounds.Size).Deflate(pen == null ? 0 : 0.5);
         if (rect.Width <= Cut || rect.Height <= Cut)
             return;
 

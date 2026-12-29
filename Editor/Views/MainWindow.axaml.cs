@@ -13,6 +13,7 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.ReactiveUI;
+using Avalonia.Threading;
 using Editor.Models;
 using Editor.ViewModels;
 using Editor.Views.Events;
@@ -24,6 +25,11 @@ namespace Editor.Views;
 // ReSharper disable once PartialTypeWithSinglePart
 public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
 {
+    private const double RootFolderMinWidth = 150;
+
+    private GridLength _rootFolderWidth = new(280);
+    private int _clicks;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -36,6 +42,8 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
 
             d.Add(vm.NewRsiAction.RegisterHandler(NewRsi));
             d.Add(vm.OpenRsiDialog.RegisterHandler(OpenRsi));
+            d.Add(vm.RootFolderDialog.RegisterHandler(OpenRootFolder));
+            d.Add(vm.WhenAnyValue(x => x.IsRootFolderShown).Subscribe(ShowRootFolder));
             d.Add(vm.OpenAllInDialog.RegisterHandler(OpenAllIn));
             d.Add(vm.SaveRsiDialog.RegisterHandler(SaveRsi));
             d.Add(vm.ImportImageDialog.RegisterHandler(ImportImage));
@@ -56,6 +64,10 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
         GetMainWindowEvent.AddClassHandler<MainWindow>(OnGetMainWindow);
 
         AddHandler(DragDrop.DropEvent, DropEvent);
+
+        var rootFolder = this.FindControl<RootFolderView>("RootFolder");
+        rootFolder.Closed += () => ViewModel?.CloseRootFolder();
+        rootFolder.OpenRsi += OpenFromRootFolder;
     }
 
     public static RoutedEvent<ShowErrorEvent> ShowErrorEvent { get; } =
@@ -75,6 +87,27 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
 
     public static RoutedEvent<GetMainWindowEvent> GetMainWindowEvent { get; } =
         RoutedEvent.Register<MainWindow, GetMainWindowEvent>(nameof(GetMainWindowEvent), RoutingStrategies.Bubble);
+
+    private async void OpenFromRootFolder(string folder, bool preview)
+    {
+        var click = ++_clicks;
+
+        // Lets the clicked row show as selected before the RSI loads. Skips loading if another row was clicked
+        await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+        if (_clicks != click || ViewModel is not { } vm)
+            return;
+
+        // Opens as a preview first so that it replaces the last preview
+        await vm.OpenOrShowRsi(folder, true);
+        if (!preview)
+            await vm.OpenOrShowRsi(folder);
+    }
+
+    private void OnTabDoubleTapped(object? sender, RoutedEventArgs e)
+    {
+        if ((sender as Control)?.DataContext is RsiItemViewModel rsi)
+            rsi.IsPreview = false;
+    }
 
     private void InitializeComponent()
     {
@@ -112,15 +145,34 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
 
     private async Task OpenRsi(InteractionContext<Unit, string?> interaction)
     {
-        var dialog = new OpenFolderDialog {Title = "Open RSI"};
+        var dialog = new OpenFolderDialog {Title = "Open RSI", Directory = ViewModel?.RootFolder?.DialogFolder};
         var folder = await dialog.ShowAsync(this);
 
         interaction.SetOutput(folder);
     }
 
+    private async Task OpenRootFolder(InteractionContext<Unit, string?> interaction)
+    {
+        var dialog = new OpenFolderDialog { Title = "Open Repository or Folder", Directory = ViewModel?.RootFolder?.Path };
+        interaction.SetOutput(await dialog.ShowAsync(this));
+    }
+
+    private void ShowRootFolder(bool show)
+    {
+        var view = this.FindControl<RootFolderView>("RootFolder");
+        var column = this.FindControl<Grid>("Content").ColumnDefinitions[0];
+
+        if (!show && view.IsVisible)
+            _rootFolderWidth = column.Width;
+
+        view.IsVisible = show;
+        column.Width = show ? _rootFolderWidth : new GridLength(0);
+        column.MinWidth = show ? RootFolderMinWidth : 0;
+    }
+
     private async Task OpenAllIn(InteractionContext<Unit, string?> interaction)
     {
-        var dialog = new OpenFolderDialog { Title = "Open All RSIs" };
+        var dialog = new OpenFolderDialog { Title = "Open All RSIs", Directory = ViewModel?.RootFolder?.DialogFolder };
         var folder = await dialog.ShowAsync(this);
 
         interaction.SetOutput(folder);
@@ -128,7 +180,7 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
 
     private async Task SaveRsi(InteractionContext<Unit, string?> interaction)
     {
-        var dialog = new OpenFolderDialog {Title = "Save RSI"};
+        var dialog = new OpenFolderDialog {Title = "Save RSI", Directory = ViewModel?.RootFolder?.DialogFolder};
         var folder = await dialog.ShowAsync(this);
 
         interaction.SetOutput(folder);

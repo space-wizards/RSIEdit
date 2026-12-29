@@ -15,17 +15,12 @@
         <SolidColorBrush x:Key="NavyElement" Color="{StaticResource NavyElementColor}" />
         <SolidColorBrush x:Key="NavyPressed" Color="{StaticResource NavyPressedColor}" />
         <SolidColorBrush x:Key="NavyDisabled" Color="{StaticResource NavyDisabledColor}" />
-        <SolidColorBrush x:Key="NavyBackground" Color="{StaticResource NavyBackgroundColor}" />
-        <SolidColorBrush x:Key="NavyLight" Color="{StaticResource NavyLightColor}" />
-        <SolidColorBrush x:Key="NavyDark" Color="{StaticResource NavyDarkColor}" />
 
         <!-- Grey for the window and its panels -->
-        <Color x:Key="SlateBaseColor">#545562</Color>
         <Color x:Key="SlateElementColor">#444551</Color>
         <Color x:Key="SlateBackgroundColor">#252632</Color>
         <Color x:Key="SlateLightColor">#343542</Color>
         <Color x:Key="SlateDarkColor">#171823</Color>
-        <SolidColorBrush x:Key="SlateBase" Color="{StaticResource SlateBaseColor}" />
         <SolidColorBrush x:Key="SlateElement" Color="{StaticResource SlateElementColor}" />
         <SolidColorBrush x:Key="SlateBackground" Color="{StaticResource SlateBackgroundColor}" />
         <SolidColorBrush x:Key="SlateLight" Color="{StaticResource SlateLightColor}" />
@@ -36,10 +31,8 @@
         <Color x:Key="GoldPressedColor">#83673c</Color>
         <Color x:Key="GoldBackgroundColor">#71562a</Color>
         <SolidColorBrush x:Key="GoldBase" Color="{StaticResource GoldBaseColor}" />
-        <SolidColorBrush x:Key="GoldPressed" Color="{StaticResource GoldPressedColor}" />
-        <SolidColorBrush x:Key="GoldBackground" Color="{StaticResource GoldBackgroundColor}" />
 
-        <!-- Buttons. Transparent as the button style further down draws its own shape -->
+        <!-- Buttons. Transparent because the button style below draws the background -->
         <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
         <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Transparent" />
         <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Transparent" />
@@ -130,7 +123,18 @@
         <SolidColorBrush x:Key="ScrollBarBackground" Color="Transparent" />
         <SolidColorBrush x:Key="ScrollBarBackgroundPointerOver" Color="Transparent" />
 
-        <!-- Lists. Selected rows are darker so that their text can stay white -->
+        <!-- Sliders -->
+        <SolidColorBrush x:Key="SliderTrackValueFill" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="SliderThumbBackground" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="{StaticResource GoldPressedColor}" />
+        <SolidColorBrush x:Key="SliderTrackFill" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="SliderTrackFillPressed" Color="{StaticResource NavyBaseColor}" />
+
+        <!-- Lists. Selected rows are dark enough for white text -->
         <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush" Color="{StaticResource SlateDarkColor}" />
         <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumBrush" Color="{StaticResource SlateElementColor}" />
         <SolidColorBrush x:Key="SystemControlHighlightListLowBrush" Color="{StaticResource SlateElementColor}" />
@@ -197,7 +201,7 @@
         <Setter Property="BorderBrush" Value="{DynamicResource GoldBase}" />
     </Style>
 
-    <!-- The X on tabs. Its colour is that of the tab's name -->
+    <!-- The X on tabs. Uses the text color of its tab -->
     <Style Selector="Button.cross">
         <Setter Property="Padding" Value="6 1" />
     </Style>
@@ -265,6 +269,16 @@
         <Setter Property="Height" Value="2" />
     </Style>
 
+    <!-- The details of the open RSI -->
+    <Style Selector="Border.details">
+        <Setter Property="BorderBrush" Value="{DynamicResource SlateElement}" />
+        <Setter Property="BorderThickness" Value="1 0 0 0" />
+    </Style>
+    <Style Selector="TextBlock.label">
+        <Setter Property="Opacity" Value="0.7" />
+        <Setter Property="Margin" Value="0 6 0 0" />
+    </Style>
+
     <!-- States -->
     <Style Selector="ListBox.states">
         <Setter Property="Background" Value="{DynamicResource SlateDark}" />
@@ -326,7 +340,7 @@
         <Setter Property="BorderBrush" Value="Transparent" />
     </Style>
 
-    <!-- The name of a state which looks like a label until it is edited -->
+    <!-- The name of a state. Looks like a label until it is edited -->
     <Style Selector="TextBox.name">
         <Setter Property="FontSize" Value="12" />
         <Setter Property="MinHeight" Value="26" />

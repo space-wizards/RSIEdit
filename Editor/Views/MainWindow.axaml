@@ -20,6 +20,10 @@
                     Command="{Binding New}"/>
         <KeyBinding Gesture="Ctrl+O"
                     Command="{Binding Open}"/>
+        <KeyBinding Gesture="Ctrl+Shift+O"
+                    Command="{Binding OpenRootFolder}"/>
+        <KeyBinding Gesture="Ctrl+B"
+                    Command="{Binding ToggleRootFolder}"/>
         <KeyBinding Gesture="Ctrl+S"
                     Command="{Binding Save}"/>
         <KeyBinding Gesture="Ctrl+Shift+S"
@@ -45,9 +49,17 @@
     </Window.KeyBindings>
     <DockPanel>
         <Menu DockPanel.Dock="Top" Name="Menu">
+            <MenuItem Name="ToggleRootFolder" Command="{Binding ToggleRootFolder}" IsVisible="{Binding HasRootFolder}"
+                      ToolTip.Tip="Show or hide the folder (Ctrl+B)">
+                <MenuItem.Header>
+                    <Path Data="M0,1 H16 M0,6 H16 M0,11 H16" Stroke="White" StrokeThickness="2" Width="16" Height="12" />
+                </MenuItem.Header>
+            </MenuItem>
             <MenuItem Header="_File">
                 <MenuItem Header="_New" Command="{Binding New}" InputGesture="Ctrl+N"/>
                 <MenuItem Header="_Open..." Command="{Binding Open}" InputGesture="Ctrl+O"/>
+                <MenuItem Header="Open Repository or _Folder..." Command="{Binding OpenRootFolder}" InputGesture="Ctrl+Shift+O" ToolTip.Tip="Shows all of its RSIs at the side"/>
+                <MenuItem Header="Close Repository or Folder" IsEnabled="{Binding HasRootFolder}" Command="{Binding CloseRootFolder}"/>
                 <MenuItem Header="_Save" IsEnabled="{Binding IsRsiOpen}" Command="{Binding Save}" InputGesture="Ctrl+S"/>
                 <MenuItem Header="Save _As..." IsEnabled="{Binding IsRsiOpen}" Command="{Binding SaveAs}" InputGesture="Ctrl+Shift+S"/>
                 <MenuItem Header="Save All" IsEnabled="{Binding IsRsiOpen}" Command="{Binding SaveAll}" />
@@ -91,8 +103,10 @@
                 <MenuItem Header="Replace all state names In All RSIs" IsEnabled="{Binding IsRsiOpen}" Command="{Binding ReplaceAllStateNamesAllRsis}"/>
             </MenuItem>
         </Menu>
-        <Grid>
-            <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+        <Grid Name="Content" ColumnDefinitions="0,Auto,*">
+            <views:RootFolderView Name="RootFolder" IsVisible="False" DataContext="{Binding RootFolder}" />
+            <GridSplitter Grid.Column="1" Width="6" IsVisible="{Binding IsRootFolderShown}" Background="Transparent" />
+            <StackPanel Grid.Column="2" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
                 <Label Content="Ctrl+V to paste a GitHub .dmi link and import it directly"
                        FontSize="32"
                        HorizontalAlignment="Center"
@@ -103,17 +117,29 @@
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center"
                        IsVisible="{Binding !IsRsiOpen}" />
+                <Button Command="{Binding OpenRootFolder}" HorizontalAlignment="Center" Margin="0 10 0 0">
+                    <Button.IsVisible>
+                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                            <Binding Path="!IsRsiOpen" />
+                            <Binding Path="!HasRootFolder" />
+                        </MultiBinding>
+                    </Button.IsVisible>
+                    Open Repository or Folder...
+                </Button>
             </StackPanel>
-            <TabControl Items="{Binding OpenRsis}"
+            <TabControl Grid.Column="2" Items="{Binding OpenRsis}"
                         SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}"
                         IsVisible="{Binding IsRsiOpen}" >
                 <TabControl.ItemTemplate>
                     <DataTemplate>
-                        <DockPanel>
+                        <DockPanel Background="Transparent" DoubleTapped="OnTabDoubleTapped">
                             <TextBlock DockPanel.Dock="Left" Margin="0 0 5 0"
-                                       Text="{Binding Title}" Width="150"
+                                       Text="{Binding Title}" Width="150" TextTrimming="CharacterEllipsis"
                                        FontStyle="{Binding TitleStyle}" />
                             <Button DockPanel.Dock="Right" Classes="cross" Command="{Binding Close}" Content="X"/>
+                            <Panel Width="10">
+                                <TextBlock Text="•" IsVisible="{Binding Modified}" ToolTip.Tip="Has unsaved changes" />
+                            </Panel>
                         </DockPanel>
                     </DataTemplate>
                 </TabControl.ItemTemplate>

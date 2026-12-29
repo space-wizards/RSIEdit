@@ -9,46 +9,52 @@
              x:DataType="vm:RsiItemViewModel">
     <DockPanel>
         <Border DockPanel.Dock="Top" Classes="underline" Margin="0 0 0 8" />
-        <Panel DockPanel.Dock="Top" Height="120" Margin="0 0 0 8">
+        <Border DockPanel.Dock="Right" Classes="details" Width="290" Margin="12 -8 0 0">
+            <ScrollViewer>
+                <StackPanel Spacing="4" Margin="12 12 1 12">
+                    <TextBlock Text="RSI details" FontSize="16" FontWeight="SemiBold" Margin="0 0 0 4" />
+
+                    <TextBlock Classes="label" Text="License" />
+                    <DockPanel ToolTip.Tip="The license that these assets are under.">
+                        <ComboBox DockPanel.Dock="Right" Width="48" MinWidth="48" SelectedItem="{Binding SelectedLicense}">
+                            <ComboBoxItem Content="None" />
+                            <ComboBoxItem Content="CC-BY-SA-3.0" />
+                            <ComboBoxItem Content="CC-BY-NC-SA-3.0" />
+                            <ComboBoxItem Content="CC-BY-SA-4.0" />
+                        </ComboBox>
+                        <TextBox Text="{Binding License}" />
+                    </DockPanel>
+
+                    <TextBlock Classes="label" Text="Copyright" />
+                    <TextBox Text="{Binding Copyright}" TextWrapping="Wrap" MaxHeight="200"
+                             ToolTip.Tip="The copyright holder of these assets, typically a GitHub repository." />
+
+                    <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,4,Auto">
+                        <TextBlock Classes="label" Text="Width" />
+                        <NumericUpDown Grid.Row="2" ShowButtonSpinner="False" Value="{Binding SizeX}" />
+                        <TextBlock Grid.Column="2" Classes="label" Text="Height" />
+                        <NumericUpDown Grid.Row="2" Grid.Column="2" ShowButtonSpinner="False" Value="{Binding SizeY}" />
+                    </Grid>
+
+                    <TextBlock Classes="label" Text="Folder" />
+                    <TextBox IsReadOnly="True" Classes="readonly" TextWrapping="Wrap"
+                             Watermark="Not saved yet" Text="{Binding SaveFolder, Mode=TwoWay}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+        <ScrollViewer DockPanel.Dock="Top" Height="120" Margin="0 0 0 8"
+                      HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
             <views:RsiFramesView Name="Frames" DataContext="{Binding Frames}"/>
-        </Panel>
-        <DockPanel DockPanel.Dock="Bottom">
-            <StackPanel DockPanel.Dock="Left" Name="Licensing" Orientation="Vertical" Spacing="10" Margin="0 10">
-                <StackPanel Orientation="Horizontal">
-                    <Button ToolTip.Tip="The license that these assets are under." Content="?" />
-                    <Label VerticalAlignment="Center" Width="80">License: </Label>
-                    <TextBox VerticalAlignment="Center" Width="400" Text="{Binding  License}"/>
-                    <ComboBox SelectedItem="{Binding SelectedLicense}">
-                        <ComboBoxItem Content="None" />
-                        <ComboBoxItem Content="CC-BY-SA-3.0" />
-                        <ComboBoxItem Content="CC-BY-NC-SA-3.0" />
-                        <ComboBoxItem Content="CC-BY-SA-4.0" />
-                    </ComboBox>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal">
-                    <Button ToolTip.Tip="The copyright holder of these assets, typically a GitHub repository." Content="?" />
-                    <Label VerticalAlignment="Center" Width="80">Copyright: </Label>
-                    <TextBox VerticalAlignment="Center" Width="400" Text="{Binding Copyright}"/>
-                </StackPanel>
-            </StackPanel>
-            <StackPanel DockPanel.Dock="Right" Orientation="Vertical"
-                        VerticalAlignment="Bottom" Spacing="10" Margin="30 0 0 10">
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                    <Label VerticalAlignment="Center">Size X: </Label>
-                    <NumericUpDown ShowButtonSpinner="False" Value="{Binding SizeX}"></NumericUpDown>
-                    <Label VerticalAlignment="Center" Margin="10 0 0 0">Size Y: </Label>
-                    <NumericUpDown ShowButtonSpinner="False" Value="{Binding SizeY}"></NumericUpDown>
-                    <Label VerticalAlignment="Center">Search: </Label>
-                    <TextBox Text="{Binding Search, Mode=TwoWay}" HorizontalAlignment="Stretch" Width="200"/>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                    <Label VerticalAlignment="Center">Folder: </Label>
-                    <TextBox DockPanel.Dock="Right" VerticalAlignment="Center" IsReadOnly="True" Classes="readonly"
-                             Watermark="Not saved yet" Text="{Binding SaveFolder, Mode=TwoWay}"/>
-                </StackPanel>
-            </StackPanel>
+        </ScrollViewer>
+        <DockPanel DockPanel.Dock="Top" Margin="0 0 0 8">
+            <TextBox Text="{Binding Search, Mode=TwoWay}" Watermark="Filter states" Width="240" VerticalAlignment="Center" />
+            <Slider Name="ImageSize" Width="140" Margin="16 0" VerticalAlignment="Center"
+                    Minimum="32" Maximum="256" TickFrequency="32" IsSnapToTickEnabled="True" SmallChange="32" LargeChange="32"
+                    Value="{Binding $parent[views:RsiItemView].ImageSize, Mode=TwoWay}" ToolTip.Tip="Image size" />
+            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Opacity="0.6" TextTrimming="CharacterEllipsis"
+                       Text="{Binding VisibleStates.Count, Converter={x:Static views:RsiItemView.StateCount}}" />
         </DockPanel>
-        <ScrollViewer>
+        <ScrollViewer Margin="0 0 0 10">
             <ListBox Name="States" Classes="states" SelectionMode="Multiple" Items="{Binding VisibleStates}" SelectedItems="{Binding SelectedStates}">
                 <ListBox.ContextMenu>
                     <ContextMenu>

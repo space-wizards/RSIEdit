@@ -3,6 +3,7 @@ using System.Buffers;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
@@ -39,6 +40,17 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
         Sampler = KnownResamplers.NearestNeighbor
     };
 
+    /// <summary>
+    ///     Shrinks state previews to the largest size of the image size slider. Smaller previews are not resized.
+    /// </summary>
+    private static readonly ResizeOptions LargePreviewResizeOptions = new()
+    {
+        Mode = ResizeMode.Max,
+        Position = AnchorPositionMode.Center,
+        Size = new Size(256, 256),
+        Sampler = KnownResamplers.NearestNeighbor
+    };
+
     public static readonly List<string> ValidExtensions = new()
     {
         "gif",
@@ -57,6 +69,7 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
     private FontStyle _titleStyle;
     private ComboBoxItem? _selectedLicense;
     private bool _modified;
+    private bool _isPreview;
     private string? _search;
     private string? _saveFolder;
 
@@ -75,10 +88,12 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
             var firstFrame = state.Frames[0, 0];
             var preview = firstFrame == null
                 ? _blankFrame
-                : firstFrame.ToBitmap(PreviewResizeOptions);
+                : firstFrame.ToBitmap(IsLarge(firstFrame) ? LargePreviewResizeOptions : null);
             var image = new RsiImage(state, preview);
 
-            States.Add(new RsiStateViewModel(image));
+            var stateVm = new RsiStateViewModel(image);
+            stateVm.PropertyChanged += OnStatePropertyChanged;
+            States.Add(stateVm);
         }
 
         VisibleStates = new ObservableCollection<RsiStateViewModel>(States);
@@ -101,7 +116,21 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
         get => _modified;
         private set
         {
-            _modified = value;
+            this.RaiseAndSetIfChanged(ref _modified, value);
+            if (value)
+                IsPreview = false;
+        }
+    }
+
+    /// <summary>
+    ///     Whether the next previewed RSI replaces this one. Editing this RSI sets it to false.
+    /// </summary>
+    public bool IsPreview
+    {
+        get => _isPreview;
+        set
+        {
+            this.RaiseAndSetIfChanged(ref _isPreview, value);
             TitleStyle = value ? FontStyle.Italic : FontStyle.Normal;
         }
     }
@@ -151,6 +180,7 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
 
             this.RaisePropertyChanging();
             Item.Rsi.Size = Item.Size with { X = value };
+            IsPreview = false;
             this.RaisePropertyChanged();
         }
     }
@@ -165,6 +195,7 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
 
             this.RaisePropertyChanging();
             Item.Rsi.Size = Item.Size with { Y = value };
+            IsPreview = false;
             this.RaisePropertyChanged();
         }
     }
@@ -221,6 +252,7 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
 
             this.RaisePropertyChanging();
             Item.Rsi.License = value;
+            IsPreview = false;
             this.RaisePropertyChanged();
         }
     }
@@ -237,6 +269,7 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
 
             this.RaisePropertyChanging();
             Item.Rsi.Copyright = value;
+            IsPreview = false;
             this.RaisePropertyChanged();
         }
     }
@@ -275,6 +308,12 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
         HasStateSelected = SelectedStates.Count != 0;
         HasOneStateSelected = SelectedStates.Count == 1;
         RefreshFrames();
+    }
+
+    private void OnStatePropertyChanged(object? sender, PropertyChangedEventArgs args)
+    {
+        if (args.PropertyName == nameof(RsiStateViewModel.Name))
+            IsPreview = false;
     }
 
     public async Task<RsiStateViewModel?> CreateNewState(RsiImage image)
@@ -468,6 +507,7 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
     private void AddState(RsiStateViewModel vm)
     {
         Item.AddState(vm.Image);
+        vm.PropertyChanged += OnStatePropertyChanged;
         States.Add(vm);
 
         if (string.IsNullOrWhiteSpace(_search) || vm.Name.Contains(_search))
@@ -586,6 +626,11 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
         }
     }
 
+    private static bool IsLarge(Image<Rgba32> image)
+    {
+        return image.Width > LargePreviewResizeOptions.Size.Width || image.Height > LargePreviewResizeOptions.Size.Height;
+    }
+
     private void RefreshFrames()
     {
         if (SelectedStates.Count != 1)
@@ -631,6 +676,7 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
         }
 
         Item.Rsi.SaveToFolder(SaveFolder);
+        IsPreview = false;
 
         DeletedUnsaved.Clear();
         RestoredUnsaved.Clear();

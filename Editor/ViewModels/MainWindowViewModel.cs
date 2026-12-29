@@ -51,6 +51,28 @@ public partial class MainWindowViewModel : ViewModelBase
     private readonly List<RsiImage> _copiedStates = new();
     private string? _copiedLicense;
     private string? _copiedCopyright;
+    private RootFolderViewModel? _rootFolder;
+
+    public MainWindowViewModel()
+    {
+        if (Preferences.RootFolder is { } folder)
+            SetRootFolder(folder);
+    }
+
+    public RootFolderViewModel? RootFolder
+    {
+        get => _rootFolder;
+        private set
+        {
+            this.RaiseAndSetIfChanged(ref _rootFolder, value);
+            this.RaisePropertyChanged(nameof(HasRootFolder));
+            this.RaisePropertyChanged(nameof(IsRootFolderShown));
+        }
+    }
+
+    public bool HasRootFolder => RootFolder != null;
+
+    public bool IsRootFolderShown => HasRootFolder && !Preferences.RootFolderCollapsed;
 
     public Preferences Preferences { get; } = Locator.Current.GetRequiredService<Preferences>();
 
@@ -123,6 +145,8 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public Interaction<Unit, string?> OpenRsiDialog { get; } = new();
 
+    public Interaction<Unit, string?> RootFolderDialog { get; } = new();
+
     public Interaction<Unit, string?> OpenAllInDialog { get; } = new();
 
     public Interaction<Unit, string?> SaveRsiDialog { get; } = new();
@@ -156,9 +180,13 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private void AddRsi(RsiItemViewModel vm)
     {
-        _openRsis.Add(vm);
+        var preview = vm.IsPreview ? _openRsis.FirstOrDefault(r => r.IsPreview) : null;
+        _openRsis.Insert(preview == null ? _openRsis.Count : _openRsis.IndexOf(preview) + 1, vm);
         CurrentOpenRsi = vm;
         IsRsiOpen = true;
+
+        if (preview != null)
+            CloseRsi(preview);
     }
 
     public void CloseRsi(RsiItemViewModel vm)
@@ -202,7 +230,7 @@ public partial class MainWindowViewModel : ViewModelBase
         });
     }
 
-    public async Task OpenRsi(string folderPath)
+    public async Task OpenRsi(string folderPath, bool preview = false)
     {
         var metaJsonFiles = Directory.GetFiles(folderPath, "meta.json");
 
@@ -255,6 +283,7 @@ public partial class MainWindowViewModel : ViewModelBase
             SaveFolder = folderPath,
             License = license,
             Copyright = copyright,
+            IsPreview = preview,
         };
 
         AddRsi(rsiVm);
@@ -278,6 +307,63 @@ public partial class MainWindowViewModel : ViewModelBase
         }
 
         await OpenRsi(folder);
+    }
+
+    public async void OpenRootFolder()
+    {
+        var folder = await RootFolderDialog.Handle(Unit.Default);
+        if (string.IsNullOrEmpty(folder))
+            return;
+
+        SetRootFolderCollapsed(false);
+        SetRootFolder(RsiFolder.FindTextures(folder));
+    }
+
+    public void CloseRootFolder()
+    {
+        SetRootFolder(null);
+    }
+
+    public void SetRootFolder(string? folder)
+    {
+        RootFolder = folder == null ? null : new RootFolderViewModel(folder);
+        RootFolder?.Refresh();
+
+        if (Preferences.RootFolder == folder)
+            return;
+
+        Preferences.RootFolder = folder;
+        Preferences.Save();
+    }
+
+    public void ToggleRootFolder()
+    {
+        if (HasRootFolder)
+            SetRootFolderCollapsed(!Preferences.RootFolderCollapsed);
+    }
+
+    private void SetRootFolderCollapsed(bool collapsed)
+    {
+        if (Preferences.RootFolderCollapsed == collapsed)
+            return;
+
+        Preferences.RootFolderCollapsed = collapsed;
+        this.RaisePropertyChanged(nameof(IsRootFolderShown));
+        Preferences.Save();
+    }
+
+    public async Task OpenOrShowRsi(string folder, bool preview = false)
+    {
+        if (_openRsis.FirstOrDefault(r => r.SaveFolder != null && Path.GetFullPath(r.SaveFolder) == Path.GetFullPath(folder)) is { } open)
+        {
+            CurrentOpenRsi = open;
+            if (!preview)
+                open.IsPreview = false;
+        }
+        else
+        {
+            await OpenRsi(folder, preview);
+        }
     }
 
     public async void OpenAllIn()
@@ -319,7 +405,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public async void SaveAll()
     {
-        foreach (var rsi in _openRsis)
+        foreach (var rsi in _openRsis.Where(r => !r.IsPreview))
         {
             if (!await SaveInternal(rsi))
                 return; // Stop early if one dialog is cancelled, to avert the Notepad++ curse of 100 save dialogs
@@ -754,6 +840,7 @@ public partial class MainWindowViewModel : ViewModelBase
         var states = CurrentOpenRsi.States.ToList();
         states.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.Ordinal));
         CurrentOpenRsi.States = new ObservableCollection<RsiStateViewModel>(states);
+        CurrentOpenRsi.IsPreview = false;
     }
 
     public async void ReplaceAllStateNames()
@@ -856,6 +943,7 @@ public partial class MainWindowViewModel : ViewModelBase
         rsi.SaveFolder = path;
         rsi.Title = Path.GetFileName(path);
         rsi.Save();
+        RootFolder?.Refresh();
         return true;
     }
 
