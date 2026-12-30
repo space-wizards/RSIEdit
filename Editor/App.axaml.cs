@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Logging;
 using Avalonia.Markup.Xaml;
@@ -23,6 +24,9 @@ public class App : Application
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
+    #if DEBUG
+        this.AttachDeveloperTools();
+    #endif
     }
 
     private new void RegisterServices()
@@ -56,8 +60,8 @@ public class App : Application
 
         Locator.CurrentMutable.RegisterLazySingleton(() =>
         {
-            var assetLoader = AvaloniaLocator.Current.GetService<IAssetLoader>()!;
-            var repoLicensesFile = assetLoader.Open(new Uri("avares://Editor/Assets/repository-licenses.json"));
+            var assetLoader = Locator.Current.GetService<IAssetLoader>()!;
+            var repoLicensesFile = AssetLoader.Open(new Uri("avares://Editor/Assets/repository-licenses.json"));
             return ParseRepositoryLicenses(repoLicensesFile);
         });
 
@@ -79,10 +83,9 @@ public class App : Application
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new MainWindow
-            {
-                DataContext = new MainWindowViewModel(),
-            };
+            desktop.MainWindow = new MainWindow();
+            
+            desktop.MainWindow.DataContext = new MainWindowViewModel(desktop.MainWindow.Clipboard);
         }
 
         base.OnFrameworkInitializationCompleted();

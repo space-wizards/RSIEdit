@@ -15,6 +15,9 @@ class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        Console.WriteLine($"DISPLAY={Environment.GetEnvironmentVariable("DISPLAY")}");
+        Console.WriteLine($"SESSION={Environment.GetEnvironmentVariable("XDG_SESSION_TYPE")}");
+        
         try
         {
             BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);

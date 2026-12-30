@@ -12,9 +12,6 @@ public partial class ConfirmationWindow : ReactiveWindow<ConfirmationWindowViewM
     public ConfirmationWindow()
     {
         InitializeComponent();
-#if DEBUG
-        this.AttachDevTools();
-#endif
         this.WhenActivated(d =>
         {
             d.Add(ViewModel!.ConfirmAction.RegisterHandler(Confirm));
@@ -22,13 +19,13 @@ public partial class ConfirmationWindow : ReactiveWindow<ConfirmationWindowViewM
         });
     }
 
-    private void Confirm(InteractionContext<Unit, Unit> interaction)
+    private void Confirm(IInteractionContext<Unit, Unit> interaction)
     {
         Close(true);
         interaction.SetOutput(Unit.Default);
     }
 
-    private void Decline(InteractionContext<Unit, Unit> interaction)
+    private void Decline(IInteractionContext<Unit, Unit> interaction)
     {
         Close(false);
         interaction.SetOutput(Unit.Default);

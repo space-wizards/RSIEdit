@@ -12,12 +12,14 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using Avalonia.Platform.Storage;
 using Avalonia.ReactiveUI;
 using Editor.Models;
 using Editor.ViewModels;
 using Editor.Views.Events;
 using ReactiveUI;
 using SixLabors.ImageSharp;
+using Splat;
 
 namespace Editor.Views;
 
@@ -27,9 +29,6 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
     public MainWindow()
     {
         InitializeComponent();
-#if DEBUG
-        this.AttachDevTools();
-#endif
         this.WhenActivated(d =>
         {
             var vm = ViewModel!;
@@ -104,89 +103,88 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
         return true;
     }
 
-    private void NewRsi(InteractionContext<Unit, bool> interaction)
+    private void NewRsi(IInteractionContext<Unit, bool> interaction)
     {
         var confirm = DoNewRsi();
         interaction.SetOutput(confirm);
     }
 
-    private async Task OpenRsi(InteractionContext<Unit, string?> interaction)
+    private async Task OpenRsi(IInteractionContext<Unit, string?> interaction)
     {
-        var dialog = new OpenFolderDialog {Title = "Open RSI"};
-        var folder = await dialog.ShowAsync(this);
+        var options = new FolderPickerOpenOptions { Title = "Open RSI", AllowMultiple = false };
+        var folder = await StorageProvider.OpenFolderPickerAsync(options);
 
-        interaction.SetOutput(folder);
+        interaction.SetOutput(folder.Count > 0 ? folder[0].TryGetLocalPath() : string.Empty);
     }
 
-    private async Task OpenAllIn(InteractionContext<Unit, string?> interaction)
+    private async Task OpenAllIn(IInteractionContext<Unit, string?> interaction)
     {
-        var dialog = new OpenFolderDialog { Title = "Open All RSIs" };
-        var folder = await dialog.ShowAsync(this);
+        var options = new FolderPickerOpenOptions { Title = "Open All RSIs", AllowMultiple = false };
+        var folder = await StorageProvider.OpenFolderPickerAsync(options);
 
-        interaction.SetOutput(folder);
+        interaction.SetOutput(folder.Count > 0 ? folder[0].TryGetLocalPath() : string.Empty);
     }
 
-    private async Task SaveRsi(InteractionContext<Unit, string?> interaction)
+    private async Task SaveRsi(IInteractionContext<Unit, string?> interaction)
     {
-        var dialog = new OpenFolderDialog {Title = "Save RSI"};
-        var folder = await dialog.ShowAsync(this);
+        var options = new FolderPickerOpenOptions { Title = "Open RSI", AllowMultiple = false };
+        var folder = await StorageProvider.OpenFolderPickerAsync(options);
 
-        interaction.SetOutput(folder);
+        interaction.SetOutput(folder.Count > 0 ? folder[0].TryGetLocalPath() : string.Empty);
     }
 
-    private async Task ImportDmi(InteractionContext<Unit, string?> interaction)
+    private async Task ImportDmi(IInteractionContext<Unit, string?> interaction)
     {
-        var dialog = new OpenFileDialog
+        var options = new FilePickerOpenOptions()
         {
             Title = "Import DMI",
             AllowMultiple = false,
-            Filters = new List<FileDialogFilter>
+            FileTypeFilter = new List<FilePickerFileType>
             {
-                new()
+                new("DMI Files")
                 {
-                    Name = "DMI Files",
-                    Extensions = new List<string> { "dmi"}
+                    Patterns = ["*.dmi"]
                 }
             }
         };
-        var files = await dialog.ShowAsync(this);
+        var files = await StorageProvider.OpenFilePickerAsync(options);
 
-        interaction.SetOutput(files?.Length > 0 ? files[0] : string.Empty);
+        interaction.SetOutput(files.Count > 0 ? files[0].Path.AbsolutePath : string.Empty);
     }
 
-    private async Task ImportImage(InteractionContext<Unit, string?> interaction)
+    private async Task ImportImage(IInteractionContext<Unit, string?> interaction)
     {
-        var dialog = new OpenFileDialog
+        var options = new FilePickerOpenOptions()
         {
             Title = "Import Image",
             AllowMultiple = false,
-            Filters = new List<FileDialogFilter>
+            FileTypeFilter = new List<FilePickerFileType>
             {
-                new()
+                new("Image Files")
                 {
-                    Name = "Image Files",
-                    Extensions = new List<string> { "dmi", "gif", "png" }
+                    Patterns = ["*.dmi", "*.gif", "*.png"]
                 }
             }
         };
-        var files = await dialog.ShowAsync(this);
+        var files = await StorageProvider.OpenFilePickerAsync(options);
 
-        interaction.SetOutput(files?.Length > 0 ? files[0] : string.Empty);
+        interaction.SetOutput(files.Count > 0 ? files[0].TryGetLocalPath() : string.Empty);
     }
 
-    private async Task ImportDmiFolder(InteractionContext<Unit, string?> interaction)
+    private async Task ImportDmiFolder(IInteractionContext<Unit, string?> interaction)
     {
-        var dialog = new OpenFolderDialog
+        var options = new FolderPickerOpenOptions
         {
             Title = "Convert directory",
+            AllowMultiple = false
         };
 
-        var folder = await dialog.ShowAsync(this);
+        var folder = await StorageProvider.OpenFolderPickerAsync(options);
 
-        interaction.SetOutput(folder);
+        interaction.SetOutput(folder.Count > 0 ? folder[0].TryGetLocalPath() : string.Empty);
     }
 
-    private async Task OpenPreferences(InteractionContext<Unit, Unit> arg)
+    private async Task OpenPreferences(IInteractionContext<Unit, Unit> arg)
     {
         if (ViewModel == null)
         {
@@ -197,7 +195,7 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
         var dialog = new PreferencesWindow() {DataContext = vm};
         var preferences = await dialog.ShowDialog<Preferences?>(this);
 
-        var assetLoader = AvaloniaLocator.Current.GetService<IAssetLoader>()!;
+        var assetLoader = Locator.Current.GetService<IAssetLoader>()!;
         if (preferences?.EasterEggs == true)
         {
             Icon = new WindowIcon(assetLoader.Open(new Uri("avares://Editor/Assets/joke-logo.ico")));
@@ -212,14 +210,14 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
         arg.SetOutput(Unit.Default);
     }
 
-    private async Task ShowError(InteractionContext<ErrorWindowViewModel, Unit> interaction)
+    private async Task ShowError(IInteractionContext<ErrorWindowViewModel, Unit> interaction)
     {
         var dialog = new ErrorWindow {DataContext = interaction.Input};
         await dialog.ShowDialog(this);
         interaction.SetOutput(Unit.Default);
     }
 
-    private async Task ChangeAllLicenses(InteractionContext<Unit, string?> arg)
+    private async Task ChangeAllLicenses(IInteractionContext<Unit, string?> arg)
     {
         var vm = new TextInputWindowViewModel("Change all licenses", "Change all open RSI licenses to:");
         var dialog = new TextInputWindow {DataContext = vm};
@@ -233,7 +231,7 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
         arg.SetOutput(vm.SubmittedText);
     }
 
-    private async Task ChangeAllCopyrights(InteractionContext<Unit, string?> arg)
+    private async Task ChangeAllCopyrights(IInteractionContext<Unit, string?> arg)
     {
         var vm = new TextInputWindowViewModel("Change all copyrights", "Change all open RSI copyrights to:");
         var dialog = new TextInputWindow {DataContext = vm};
@@ -247,7 +245,7 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
         arg.SetOutput(vm.SubmittedText);
     }
 
-    private async Task ReplaceAllStateNames(InteractionContext<string, (string, string)?> arg)
+    private async Task ReplaceAllStateNames(IInteractionContext<string, (string, string)?> arg)
     {
         var vm = new TextReplaceWindowViewModel(arg.Input);
         var dialog = new TextReplaceWindow {DataContext = vm};
@@ -263,7 +261,7 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
 
     private async void DropEvent(object? sender, DragEventArgs e)
     {
-        var fileNames = e.Data.GetFileNames();
+        var fileNames = e.DataTransfer.TryGetFiles();
         if (ViewModel == null || fileNames == null)
         {
             return;
@@ -272,8 +270,9 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
         var files = fileNames.ToArray();
         var rsiDmiToOpen = new List<string>();
 
-        foreach (var file in files)
+        foreach (var fileItem in files)
         {
+            var file = fileItem.Path.AbsolutePath;
             if (File.GetAttributes(file).HasFlag(FileAttributes.Directory))
             {
                 rsiDmiToOpen.Add(file);
@@ -286,7 +285,7 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
                     rsiDmiToOpen.Add(file);
                     break;
                 case ".png":
-                    ViewModel.CurrentOpenRsi?.CreateNewState(file);
+                    ViewModel.CurrentOpenRsi?.CreateNewStateFromPng(file);
                     break;
             }
         }
@@ -311,23 +310,28 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
         await dialog.ShowDialog(this);
     }
 
-    private void OnOpenFile(MainWindow window, OpenFileDialogEvent args)
+    private async void OnOpenFile(MainWindow window, OpenFileDialogEvent args)
     {
-        var files = args.Dialog.ShowAsync(window).Result;
-        if (files != null)
-        {
-            args.Files = files;
-        }
+        args.Handled = true;
+        var task = StorageProvider.OpenFilePickerAsync(args.DialogOptions);
+        var files = await task;
+        args.Files = files
+            .Select(f => f.Path.LocalPath)
+            .ToArray();
+        args.Tcs.SetResult();
     }
 
     private async void OnSaveFile(MainWindow window, SaveFileDialogEvent args)
     {
-        var path = await args.Dialog.ShowAsync(window);
+        var file = await StorageProvider.SaveFilePickerAsync(args.DialogOptions);
+        var path = file?.Path.LocalPath;
 
         if (path != null)
         {
             await args.Png.SaveAsPngAsync(path);
         }
+        
+        args.Tcs.SetResult();
     }
 
     private void OnAskConfirmation(MainWindow window, AskConfirmationEvent args)

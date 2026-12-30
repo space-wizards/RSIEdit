@@ -104,7 +104,7 @@
                        VerticalAlignment="Center"
                        IsVisible="{Binding !IsRsiOpen}" />
             </StackPanel>
-            <TabControl Items="{Binding OpenRsis}"
+            <TabControl ItemsSource="{Binding OpenRsis}"
                         SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}"
                         IsVisible="{Binding IsRsiOpen}" >
                 <TabControl.ItemTemplate>

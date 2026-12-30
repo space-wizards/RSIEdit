@@ -12,9 +12,6 @@ public partial class TextInputWindow : ReactiveWindow<TextInputWindowViewModel>
     public TextInputWindow()
     {
         InitializeComponent();
-#if DEBUG
-        this.AttachDevTools();
-#endif
 
         this.WhenActivated(d =>
         {
@@ -28,13 +25,13 @@ public partial class TextInputWindow : ReactiveWindow<TextInputWindowViewModel>
         AvaloniaXamlLoader.Load(this);
     }
 
-    private void Confirm(InteractionContext<string, Unit> arg)
+    private void Confirm(IInteractionContext<string, Unit> arg)
     {
         Close(true);
         arg.SetOutput(Unit.Default);
     }
 
-    private void Decline(InteractionContext<Unit, Unit> arg)
+    private void Decline(IInteractionContext<Unit, Unit> arg)
     {
         Close(false);
         arg.SetOutput(Unit.Default);

@@ -16,9 +16,6 @@ public partial class PreferencesWindow : ReactiveWindow<PreferencesWindowViewMod
     public PreferencesWindow()
     {
         InitializeComponent();
-#if DEBUG
-        this.AttachDevTools();
-#endif
         this.WhenActivated(d =>
         {
             var vm = ViewModel!;
@@ -33,7 +30,7 @@ public partial class PreferencesWindow : ReactiveWindow<PreferencesWindowViewMod
         AvaloniaXamlLoader.Load(this);
     }
 
-    private void Save(InteractionContext<Preferences, Unit> arg)
+    private void Save(IInteractionContext<Preferences, Unit> arg)
     {
         var filePath = "preferences.json";
         using var metaJsonFile = File.Create(filePath);
@@ -45,7 +42,7 @@ public partial class PreferencesWindow : ReactiveWindow<PreferencesWindowViewMod
         arg.SetOutput(Unit.Default);
     }
 
-    private void Cancel(InteractionContext<Preferences, Unit> arg)
+    private void Cancel(IInteractionContext<Preferences, Unit> arg)
     {
         Close();
         arg.SetOutput(Unit.Default);
