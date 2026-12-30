@@ -10,5 +10,6 @@
 
     <Application.Styles>
         <FluentTheme Mode="Dark" />
+        <StyleInclude Source="/Styles/Theme.axaml" />
     </Application.Styles>
 </Application>

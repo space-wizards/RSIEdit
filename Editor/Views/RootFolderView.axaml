@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Editor.ViewModels"
+             xmlns:models="clr-namespace:Editor.Models"
+             mc:Ignorable="d" d:DesignWidth="280" d:DesignHeight="450"
+             x:Class="Editor.Views.RootFolderView"
+             x:DataType="vm:RootFolderViewModel">
+    <DockPanel Margin="12 8 0 10">
+        <DockPanel DockPanel.Dock="Top">
+            <Button DockPanel.Dock="Right" Classes="cross" Margin="4 0 0 0" Name="Close" ToolTip.Tip="Close this folder">X</Button>
+            <Button DockPanel.Dock="Right" Command="{Binding Refresh}" ToolTip.Tip="Look for RSIs again">Refresh</Button>
+            <TextBlock Text="{Binding Name}" FontWeight="Bold" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Path}" />
+        </DockPanel>
+        <TextBox DockPanel.Dock="Top" Text="{Binding Search}" Watermark="{Binding SearchWatermark}" Margin="0 8" />
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Status}" TextWrapping="Wrap"
+                   IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <Panel>
+            <TreeView Name="Tree" Items="{Binding Folders}" SelectedItem="{Binding Selected}" IsVisible="{Binding !IsSearching}">
+                <TreeView.ItemTemplate>
+                    <TreeDataTemplate DataType="models:RsiFolder" ItemsSource="{Binding Children}">
+                        <DockPanel Background="Transparent" ToolTip.Tip="{Binding Path}">
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding RsiCount}" IsVisible="{Binding IsFolder}"
+                                       Opacity="0.6" Margin="8 0" />
+                            <TextBlock Text="{Binding Name}" />
+                        </DockPanel>
+                    </TreeDataTemplate>
+                </TreeView.ItemTemplate>
+            </TreeView>
+            <ListBox Name="Results" Background="Transparent" Items="{Binding Results}" IsVisible="{Binding IsSearching}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:RootSearchResult">
+                        <StackPanel ToolTip.Tip="{Binding RelativePath}">
+                            <TextBlock Text="{Binding Name}" />
+                            <TextBlock Text="{Binding Folder}" FontSize="11" Opacity="0.6" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Panel>
+    </DockPanel>
+</UserControl>
