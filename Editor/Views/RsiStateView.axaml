@@ -7,9 +7,9 @@
              x:Class="Editor.Views.RsiStateView"
              x:DataType="vm:RsiStateViewModel">
     <StackPanel>
-        <Panel>
+        <Panel Classes="sprite">
             <Image Height="96" Width="96" Source="{Binding Image.Preview}" />
         </Panel>
-        <TextBox Text="{Binding Name, Mode=TwoWay}" HorizontalAlignment="Center" Width="96" />
+        <TextBox Classes="name" Text="{Binding Name, Mode=TwoWay}" HorizontalAlignment="Center" Width="96" />
     </StackPanel>
 </UserControl>

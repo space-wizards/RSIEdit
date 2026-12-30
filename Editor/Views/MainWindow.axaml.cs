@@ -206,7 +206,7 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
         else
         {
             Icon = new WindowIcon(assetLoader.Open(new Uri("avares://Editor/Assets/logo.ico")));
-            Background = null;
+            ClearValue(BackgroundProperty);
         }
 
         arg.SetOutput(Unit.Default);

@@ -1,0 +1,344 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Editor.Controls">
+    <!-- Copied colors of the Nanotrasen stylesheet in SS14. -->
+    <Styles.Resources>
+        <!-- Dark blue for buttons, text boxes, and menus -->
+        <Color x:Key="NavyBaseColor">#4f5376</Color>
+        <Color x:Key="NavyElementColor">#424665</Color>
+        <Color x:Key="NavyPressedColor">#363954</Color>
+        <Color x:Key="NavyDisabledColor">#2b2e41</Color>
+        <Color x:Key="NavyBackgroundColor">#2a2c45</Color>
+        <Color x:Key="NavyLightColor">#363855</Color>
+        <Color x:Key="NavyDarkColor">#1e2036</Color>
+        <SolidColorBrush x:Key="NavyBase" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="NavyElement" Color="{StaticResource NavyElementColor}" />
+        <SolidColorBrush x:Key="NavyPressed" Color="{StaticResource NavyPressedColor}" />
+        <SolidColorBrush x:Key="NavyDisabled" Color="{StaticResource NavyDisabledColor}" />
+        <SolidColorBrush x:Key="NavyBackground" Color="{StaticResource NavyBackgroundColor}" />
+        <SolidColorBrush x:Key="NavyLight" Color="{StaticResource NavyLightColor}" />
+        <SolidColorBrush x:Key="NavyDark" Color="{StaticResource NavyDarkColor}" />
+
+        <!-- Grey for the window and its panels -->
+        <Color x:Key="SlateBaseColor">#545562</Color>
+        <Color x:Key="SlateElementColor">#444551</Color>
+        <Color x:Key="SlateBackgroundColor">#252632</Color>
+        <Color x:Key="SlateLightColor">#343542</Color>
+        <Color x:Key="SlateDarkColor">#171823</Color>
+        <SolidColorBrush x:Key="SlateBase" Color="{StaticResource SlateBaseColor}" />
+        <SolidColorBrush x:Key="SlateElement" Color="{StaticResource SlateElementColor}" />
+        <SolidColorBrush x:Key="SlateBackground" Color="{StaticResource SlateBackgroundColor}" />
+        <SolidColorBrush x:Key="SlateLight" Color="{StaticResource SlateLightColor}" />
+        <SolidColorBrush x:Key="SlateDark" Color="{StaticResource SlateDarkColor}" />
+
+        <!-- Gold for what is selected or focused -->
+        <Color x:Key="GoldBaseColor">#a88b5e</Color>
+        <Color x:Key="GoldPressedColor">#83673c</Color>
+        <Color x:Key="GoldBackgroundColor">#71562a</Color>
+        <SolidColorBrush x:Key="GoldBase" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="GoldPressed" Color="{StaticResource GoldPressedColor}" />
+        <SolidColorBrush x:Key="GoldBackground" Color="{StaticResource GoldBackgroundColor}" />
+
+        <!-- Buttons. Transparent as the button style further down draws its own shape -->
+        <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
+        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Transparent" />
+        <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Transparent" />
+        <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="Transparent" />
+        <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+        <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+        <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="Transparent" />
+        <SolidColorBrush x:Key="ButtonForeground" Color="White" />
+        <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White" />
+        <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White" />
+        <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#808080" />
+
+        <!-- The up and down buttons of number boxes that repeat -->
+        <SolidColorBrush x:Key="RepeatButtonBackground" Color="{StaticResource NavyElementColor}" />
+        <SolidColorBrush x:Key="RepeatButtonBackgroundPointerOver" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="RepeatButtonBackgroundPressed" Color="{StaticResource NavyPressedColor}" />
+        <SolidColorBrush x:Key="RepeatButtonBorderBrush" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="RepeatButtonBorderBrushPointerOver" Color="{StaticResource NavyBaseColor}" />
+
+        <!-- Text boxes -->
+        <SolidColorBrush x:Key="TextControlBackground" Color="{StaticResource NavyBackgroundColor}" />
+        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{StaticResource NavyLightColor}" />
+        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{StaticResource NavyDarkColor}" />
+        <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="{StaticResource SlateBackgroundColor}" />
+        <SolidColorBrush x:Key="TextControlBorderBrush" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="{StaticResource SlateElementColor}" />
+        <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#808080" />
+        <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#808080" />
+        <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#808080" />
+        <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="{StaticResource GoldPressedColor}" />
+
+        <!-- Dropdowns and the items in them -->
+        <SolidColorBrush x:Key="ComboBoxBackground" Color="{StaticResource NavyBackgroundColor}" />
+        <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{StaticResource NavyLightColor}" />
+        <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{StaticResource NavyDarkColor}" />
+        <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="{StaticResource SlateBackgroundColor}" />
+        <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="ComboBoxBorderBrushDisabled" Color="{StaticResource SlateElementColor}" />
+        <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="{StaticResource NavyBackgroundColor}" />
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="{StaticResource NavyElementColor}" />
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="{StaticResource NavyPressedColor}" />
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="ComboBoxItemForegroundSelected" Color="{StaticResource SlateDarkColor}" />
+        <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver" Color="{StaticResource SlateDarkColor}" />
+        <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed" Color="{StaticResource SlateDarkColor}" />
+
+        <!-- Checkboxes -->
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUnchecked" Color="{StaticResource NavyBackgroundColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedPointerOver" Color="{StaticResource NavyLightColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="{StaticResource GoldPressedColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" Color="{StaticResource GoldBaseColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="{StaticResource SlateDarkColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="{StaticResource SlateDarkColor}" />
+        <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="{StaticResource SlateDarkColor}" />
+
+        <!-- Menus -->
+        <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="{StaticResource NavyBackgroundColor}" />
+        <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="{StaticResource NavyElementColor}" />
+        <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="{StaticResource NavyPressedColor}" />
+
+        <!-- Tooltips -->
+        <SolidColorBrush x:Key="ToolTipBorderBrush" Color="{StaticResource NavyBaseColor}" />
+        <SolidColorBrush x:Key="ToolTipBackground" Color="{StaticResource SlateDarkColor}" />
+        <SolidColorBrush x:Key="ToolTipForeground" Color="White" />
+
+        <!-- Scroll bars -->
+        <SolidColorBrush x:Key="ScrollBarPanningThumbBackground" Color="#59808080" />
+        <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#808080" />
+        <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="#a0a0a0" />
+        <SolidColorBrush x:Key="ScrollBarTrackFill" Color="Transparent" />
+        <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="Transparent" />
+        <SolidColorBrush x:Key="ScrollBarTrackStroke" Color="Transparent" />
+        <SolidColorBrush x:Key="ScrollBarTrackStrokePointerOver" Color="Transparent" />
+        <SolidColorBrush x:Key="ScrollBarBackground" Color="Transparent" />
+        <SolidColorBrush x:Key="ScrollBarBackgroundPointerOver" Color="Transparent" />
+
+        <!-- Lists. Selected rows are darker so that their text can stay white -->
+        <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush" Color="{StaticResource SlateDarkColor}" />
+        <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumBrush" Color="{StaticResource SlateElementColor}" />
+        <SolidColorBrush x:Key="SystemControlHighlightListLowBrush" Color="{StaticResource SlateElementColor}" />
+        <SolidColorBrush x:Key="SystemControlHighlightListMediumBrush" Color="{StaticResource SlateLightColor}" />
+        <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="{StaticResource GoldBackgroundColor}" />
+        <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="{StaticResource GoldPressedColor}" />
+        <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="{StaticResource GoldPressedColor}" />
+
+        <!-- Trees which match lists -->
+        <SolidColorBrush x:Key="TreeViewItemBackgroundPointerOver" Color="{StaticResource SlateElementColor}" />
+        <SolidColorBrush x:Key="TreeViewItemBackgroundPressed" Color="{StaticResource SlateLightColor}" />
+        <SolidColorBrush x:Key="TreeViewItemBackgroundSelected" Color="{StaticResource GoldBackgroundColor}" />
+        <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPointerOver" Color="{StaticResource GoldPressedColor}" />
+        <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPressed" Color="{StaticResource GoldPressedColor}" />
+
+        <!-- Everything else that Avalonia highlights -->
+        <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="{StaticResource GoldBaseColor}" />
+
+        <!-- Sizes and square corners -->
+        <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
+        <CornerRadius x:Key="OverlayCornerRadius">0</CornerRadius>
+        <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
+        <x:Double x:Key="TabItemHeaderFontSize">14</x:Double>
+        <Thickness x:Key="TabControlTopPlacementItemMargin">12 0 0 0</Thickness>
+    </Styles.Resources>
+
+    <Style Selector="Window">
+        <Setter Property="Background" Value="{DynamicResource SlateBackground}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontFamily" Value="Noto Sans, Segoe UI, $Default" />
+    </Style>
+
+    <!-- Buttons -->
+    <Style Selector="Button">
+        <Setter Property="Padding" Value="12 6" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <controls:CutCornerBorder Name="Shape">
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Padding="{TemplateBinding Padding}"
+                                      RecognizesAccessKey="True"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                </controls:CutCornerBorder>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="Background" Value="{DynamicResource NavyElement}" />
+    </Style>
+    <Style Selector="Button:pointerover /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="Background" Value="{DynamicResource NavyBase}" />
+    </Style>
+    <Style Selector="Button:pressed /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="Background" Value="{DynamicResource NavyPressed}" />
+    </Style>
+    <Style Selector="Button:disabled /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="Background" Value="{DynamicResource NavyDisabled}" />
+    </Style>
+    <Style Selector="Button:focus-visible /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="BorderBrush" Value="{DynamicResource GoldBase}" />
+    </Style>
+
+    <!-- The X on tabs. Its colour is that of the tab's name -->
+    <Style Selector="Button.cross">
+        <Setter Property="Padding" Value="6 1" />
+    </Style>
+    <Style Selector="Button.cross /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.cross:pointerover /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="Background" Value="{DynamicResource NavyPressed}" />
+    </Style>
+    <Style Selector="TabItem:selected Button.cross /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="TextBlock.Foreground" Value="{DynamicResource SlateDark}" />
+    </Style>
+    <Style Selector="TabItem:selected Button.cross:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="TextBlock.Foreground" Value="White" />
+    </Style>
+
+    <!-- The menu bar -->
+    <Style Selector="Menu">
+        <Setter Property="Background" Value="{DynamicResource SlateDark}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GoldBase}" />
+        <Setter Property="BorderThickness" Value="0 0 0 2" />
+        <Setter Property="Height" Value="42" />
+    </Style>
+
+    <!-- Tabs -->
+    <Style Selector="TabItem">
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Margin" Value="0 8 4 0" />
+        <Setter Property="Padding" Value="10 0 6 0" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <controls:CutCornerBorder Name="Shape">
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Header}"
+                                      ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                      Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="Center"
+                                      TextBlock.Foreground="{TemplateBinding Foreground}"
+                                      TextBlock.FontWeight="{TemplateBinding FontWeight}"
+                                      TextBlock.FontSize="{TemplateBinding FontSize}" />
+                </controls:CutCornerBorder>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="TabItem /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="Background" Value="{DynamicResource NavyElement}" />
+    </Style>
+    <Style Selector="TabItem:pointerover /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="Background" Value="{DynamicResource NavyBase}" />
+    </Style>
+    <Style Selector="TabItem:selected /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="Background" Value="{DynamicResource GoldBase}" />
+    </Style>
+    <Style Selector="TabItem:selected">
+        <Setter Property="Foreground" Value="{DynamicResource SlateDark}" />
+    </Style>
+    <Style Selector="TabItem:focus-visible /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="BorderBrush" Value="White" />
+    </Style>
+    <Style Selector="Border.underline">
+        <Setter Property="Background" Value="{DynamicResource GoldBase}" />
+        <Setter Property="Height" Value="2" />
+    </Style>
+
+    <!-- States -->
+    <Style Selector="ListBox.states">
+        <Setter Property="Background" Value="{DynamicResource SlateDark}" />
+        <Setter Property="Padding" Value="4" />
+    </Style>
+    <Style Selector="ListBox.states > ListBoxItem">
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="Padding" Value="6" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <controls:CutCornerBorder Name="Shape">
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Margin="{TemplateBinding Padding}" />
+                </controls:CutCornerBorder>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="ListBox.states > ListBoxItem /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="Background" Value="{DynamicResource SlateLight}" />
+    </Style>
+    <Style Selector="ListBox.states > ListBoxItem:pointerover /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="Background" Value="{DynamicResource SlateElement}" />
+    </Style>
+    <Style Selector="ListBox.states > ListBoxItem:selected /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="Background" Value="{DynamicResource GoldBase}" />
+    </Style>
+    <Style Selector="ListBox.states > ListBoxItem:focus-visible /template/ controls|CutCornerBorder#Shape">
+        <Setter Property="BorderBrush" Value="White" />
+    </Style>
+    <Style Selector="ListBox.states > ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.states > ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <Style Selector="Panel.sprite, :is(UserControl).frames StackPanel > Panel">
+        <Setter Property="Background" Value="{DynamicResource SlateDark}" />
+    </Style>
+
+    <!-- Text that can be selected and copied, but not edited -->
+    <Style Selector="TextBox.readonly">
+        <Setter Property="Padding" Value="0 6" />
+        <Setter Property="CaretBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="TextBox.readonly /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="TextBox.readonly:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="TextBox.readonly:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <!-- The name of a state which looks like a label until it is edited -->
+    <Style Selector="TextBox.name">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="MinHeight" Value="26" />
+        <Setter Property="Padding" Value="1 4" />
+        <Setter Property="Margin" Value="0 4 0 0" />
+        <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBox.name:not(:focus) /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.states > ListBoxItem:selected TextBox.name:not(:focus)">
+        <Setter Property="Foreground" Value="{DynamicResource SlateDark}" />
+    </Style>
+</Styles>

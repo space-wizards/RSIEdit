@@ -8,7 +8,8 @@
              x:Class="Editor.Views.RsiItemView"
              x:DataType="vm:RsiItemViewModel">
     <DockPanel>
-        <Panel DockPanel.Dock="Top" Height="120">
+        <Border DockPanel.Dock="Top" Classes="underline" Margin="0 0 0 8" />
+        <Panel DockPanel.Dock="Top" Height="120" Margin="0 0 0 8">
             <views:RsiFramesView Name="Frames" DataContext="{Binding Frames}"/>
         </Panel>
         <DockPanel DockPanel.Dock="Bottom">
@@ -42,13 +43,13 @@
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="10">
                     <Label VerticalAlignment="Center">Folder: </Label>
-                    <TextBox DockPanel.Dock="Right" VerticalAlignment="Center" IsReadOnly="True"
-                             Text="{Binding SaveFolder, Mode=TwoWay}"/>
+                    <TextBox DockPanel.Dock="Right" VerticalAlignment="Center" IsReadOnly="True" Classes="readonly"
+                             Watermark="Not saved yet" Text="{Binding SaveFolder, Mode=TwoWay}"/>
                 </StackPanel>
             </StackPanel>
         </DockPanel>
         <ScrollViewer>
-            <ListBox Name="States" SelectionMode="Multiple" Items="{Binding VisibleStates}" SelectedItems="{Binding SelectedStates}">
+            <ListBox Name="States" Classes="states" SelectionMode="Multiple" Items="{Binding VisibleStates}" SelectedItems="{Binding SelectedStates}">
                 <ListBox.ContextMenu>
                     <ContextMenu>
                         <MenuItem Header="Add new state" Command="{Binding CreateNewState}"/>
