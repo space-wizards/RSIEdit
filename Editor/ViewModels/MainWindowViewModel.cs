@@ -291,7 +291,7 @@ public partial class MainWindowViewModel : ViewModelBase
         await OpenAllRsiIn(folder);
     }
 
-    public void Save()
+    public async void Save()
     {
         if (CurrentOpenRsi == null)
         {
@@ -304,7 +304,7 @@ public partial class MainWindowViewModel : ViewModelBase
             return;
         }
 
-        CurrentOpenRsi.Save();
+        await TrySave(CurrentOpenRsi);
     }
 
     public async void SaveAs()
@@ -337,7 +337,7 @@ public partial class MainWindowViewModel : ViewModelBase
         foreach (var rsi in _openRsis)
         {
             rsi.SaveFolder = Path.Combine(path, $"{rsi.Title}");
-            SaveRsi(rsi);
+            await TrySave(rsi);
         }
     }
 
@@ -841,12 +841,37 @@ public partial class MainWindowViewModel : ViewModelBase
                 return false;
         }
 
+        return await TrySave(rsi);
+    }
+
+    /// <summary>
+    ///     Saves an RSI to its folder unless some of its states would overwrite each other's images.
+    /// </summary>
+    private async Task<bool> TrySave(RsiItemViewModel rsi)
+    {
+        if (!await CheckStateNames(rsi))
+            return false;
+
         rsi.Save();
         return true;
     }
 
+    private async Task<bool> CheckStateNames(RsiItemViewModel rsi)
+    {
+        var duplicates = rsi.GetDuplicateNames();
+        if (duplicates.Count == 0)
+            return true;
+
+        await ErrorDialog.Handle(new ErrorWindowViewModel(
+            $"{rsi.Title} was not saved as these names are used by more than one state:\n{string.Join('\n', duplicates)}"));
+        return false;
+    }
+
     private async Task<bool> SaveRsiAs(RsiItemViewModel rsi)
     {
+        if (!await CheckStateNames(rsi))
+            return false;
+
         var path = await SaveRsiDialog.Handle(Unit.Default);
         if (string.IsNullOrEmpty(path))
         {
@@ -918,17 +943,6 @@ public partial class MainWindowViewModel : ViewModelBase
             await ErrorDialog.Handle(new ErrorWindowViewModel($"Error loading image for dmi\n{name}\n{e.Message}"));
             return null;
         }
-    }
-
-    private void SaveRsi(RsiItemViewModel rsi)
-    {
-        if (rsi.SaveFolder == null)
-        {
-            SaveAs();
-            return;
-        }
-
-        rsi.Save();
     }
 
     private void OnSelectedStatesChanged(object? sender, NotifyCollectionChangedEventArgs e)

@@ -623,6 +623,18 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
         return bitmap;
     }
 
+    /// <summary>
+    ///     Gets the names that more than one state has.
+    /// </summary>
+    public List<string> GetDuplicateNames()
+    {
+        return States
+            .GroupBy(s => s.Name, StringComparer.OrdinalIgnoreCase)
+            .Where(g => g.Count() > 1)
+            .Select(g => g.Key)
+            .ToList();
+    }
+
     public void Save()
     {
         if (SaveFolder == null)
