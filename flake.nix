@@ -43,8 +43,8 @@
 
         src = ./.;
 
-        dotnet-sdk = dotnetCorePackages.sdk_9_0;
-        dotnet-runtime = dotnetCorePackages.sdk_9_0;
+        dotnet-sdk = dotnetCorePackages.sdk_10_0;
+        dotnet-runtime = dotnetCorePackages.sdk_10_0;
 
         nugetDeps = ./deps.json; # File generated with `nix run .#fetch-deps`
 
