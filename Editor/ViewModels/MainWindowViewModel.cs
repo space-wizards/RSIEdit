@@ -176,6 +176,7 @@ public partial class MainWindowViewModel : ViewModelBase
         if (!_openRsis.Remove(vm))
             return;
 
+        vm.Dispose();
         if (CurrentOpenRsi != vm)
             return;
 
