@@ -60,7 +60,6 @@ public class App : Application
 
         Locator.CurrentMutable.RegisterLazySingleton(() =>
         {
-            var assetLoader = Locator.Current.GetService<IAssetLoader>()!;
             var repoLicensesFile = AssetLoader.Open(new Uri("avares://Editor/Assets/repository-licenses.json"));
             return ParseRepositoryLicenses(repoLicensesFile);
         });
