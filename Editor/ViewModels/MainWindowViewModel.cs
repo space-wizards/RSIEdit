@@ -434,7 +434,6 @@ public partial class MainWindowViewModel : ViewModelBase
             return;
 
         var text = await Clipboard.TryGetTextAsync();
-        Console.WriteLine($"Pasted text: {text ?? "<null>"}");
         if (text == StatesClipboard)
         {
             await PasteStates();
