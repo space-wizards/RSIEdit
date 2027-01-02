@@ -49,10 +49,10 @@
             </StackPanel>
         </DockPanel>
         <ScrollViewer>
-            <ListBox Name="States" Classes="states" SelectionMode="Multiple" Items="{Binding VisibleStates}" SelectedItems="{Binding SelectedStates}">
+            <ListBox Name="States" Classes="states" SelectionMode="Multiple" ItemsSource="{Binding VisibleStates}" SelectedItems="{Binding SelectedStates}">
                 <ListBox.ContextMenu>
                     <ContextMenu>
-                        <MenuItem Header="Add new state" Command="{Binding CreateNewState}"/>
+                        <MenuItem Header="Add new state" Command="{Binding CreateNewStateFromPng}"/>
                         <MenuItem Header="Import Image" IsEnabled="{Binding HasOneStateSelected}" Command="{Binding ImportImage}"/>
                         <MenuItem Header="Export PNG" IsEnabled="{Binding HasOneStateSelected}" Command="{Binding ExportPng}"/>
                         <MenuItem Header="Delete" IsEnabled="{Binding HasStateSelected}" Command="{Binding DeleteSelectedStates}" InputGesture="Delete" />

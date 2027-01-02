@@ -45,6 +45,8 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
         "png"
     };
 
+    public static readonly List<string> ValidPatterns = ConvertExtensionsToPatterns(ValidExtensions);
+
     private readonly MemoryStream _emptyStream = new();
     private readonly Bitmap _blankFrame;
 
@@ -277,14 +279,14 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
         RefreshFrames();
     }
 
-    public async Task<RsiStateViewModel?> CreateNewState(RsiImage image)
+    public async Task<RsiStateViewModel?> CreateNewStateFromRsi(RsiImage image)
     {
         var vm = new RsiStateViewModel(image);
         AddState(vm);
         return vm;
     }
 
-    public async Task<RsiStateViewModel?> CreateNewState(string pngFilePath)
+    public async Task<RsiStateViewModel?> CreateNewStateFromPng(string pngFilePath)
     {
         var state = new RsiState
         {
@@ -313,7 +315,7 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
             }
         }
 
-        var vm = await CreateNewState(new RsiImage(state, bitmap));
+        var vm = await CreateNewStateFromRsi(new RsiImage(state, bitmap));
         if (vm != null)
         {
             await vm.Image.State.LoadImage(bitmap, Item.Size);
@@ -633,6 +635,18 @@ public class RsiItemViewModel : ViewModelBase, IDisposable
             .Where(g => g.Count() > 1)
             .Select(g => g.Key)
             .ToList();
+    }
+    
+    
+    private static List<string> ConvertExtensionsToPatterns(List<string> extensions)
+    {
+        List<string> patterns = new();
+        foreach (var extension in extensions)
+        {
+            patterns.Add($"*.{extension}");
+        }
+
+        return patterns;
     }
 
     public void Save()

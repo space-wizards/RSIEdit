@@ -27,7 +27,7 @@ public class GlobalSetup
                 App = (TestApp?) builder.Instance;
                 tcs.SetResult(SynchronizationContext.Current!);
             })
-            .UseHeadless();
+            .UseHeadless(new AvaloniaHeadlessPlatformOptions());
 
         var thread = new Thread(() => app.StartWithClassicDesktopLifetime(Array.Empty<string>()))
         {

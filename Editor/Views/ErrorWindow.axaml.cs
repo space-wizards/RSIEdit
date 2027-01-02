@@ -10,9 +10,6 @@ public partial class ErrorWindow : Window
     public ErrorWindow()
     {
         InitializeComponent();
-#if DEBUG
-        this.AttachDevTools();
-#endif
     }
 
     private void InitializeComponent()

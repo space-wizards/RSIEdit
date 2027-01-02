@@ -1,9 +1,12 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reactive;
 using System.Reactive.Linq;
+using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+using Avalonia.Platform.Storage;
 using Avalonia.ReactiveUI;
 using Editor.ViewModels;
 using Editor.Views.Events;
@@ -31,8 +34,6 @@ public partial class RsiItemView : ReactiveUserControl<RsiItemViewModel>
                         d.Add(vm.ExportPngInteraction.RegisterHandler(ExportPng));
                         d.Add(vm.ErrorDialog.RegisterHandler(ShowError));
                         d.Add(vm.CloseInteraction.RegisterHandler(Close));
-                        d.Add(vm.VisibleStates.Subscribe(new AnonymousObserver<RsiStateViewModel>(s => d.Add(s.Image.Preview))));
-                        d.Add(vm);
                     }
                 })));
         });
@@ -43,7 +44,7 @@ public partial class RsiItemView : ReactiveUserControl<RsiItemViewModel>
         AvaloniaXamlLoader.Load(this);
     }
 
-    private void ShowError(InteractionContext<ErrorWindowViewModel, Unit> interaction)
+    private void ShowError(IInteractionContext<ErrorWindowViewModel, Unit> interaction)
     {
         var args = new ShowErrorEvent(interaction.Input) {RoutedEvent = MainWindow.ShowErrorEvent};
         RaiseEvent(args);
@@ -51,46 +52,51 @@ public partial class RsiItemView : ReactiveUserControl<RsiItemViewModel>
         interaction.SetOutput(Unit.Default);
     }
 
-    private void ImportImage(InteractionContext<Unit, string> interaction)
+    private async Task ImportImage(IInteractionContext<Unit, string> interaction)
     {
-        var dialog = new OpenFileDialog
+        var options = new FilePickerOpenOptions()
         {
             AllowMultiple = false,
-            Filters = new List<FileDialogFilter>
+            FileTypeFilter = new List<FilePickerFileType>
             {
-                new()
+                new("Image Files")
                 {
-                    Name = "Image Files",
-                    Extensions = RsiItemViewModel.ValidExtensions,
+                    Patterns = RsiItemViewModel.ValidPatterns
                 }
             }
         };
-        var args = new OpenFileDialogEvent(dialog) {RoutedEvent = MainWindow.OpenFileEvent};
+        TaskCompletionSource tcs = new();
+        var args = new OpenFileDialogEvent(options, tcs) {RoutedEvent = MainWindow.OpenFileEvent};
         RaiseEvent(args);
-
+        
+        await tcs.Task;
         interaction.SetOutput(args.Files.FirstOrDefault() ?? string.Empty);
     }
 
-    private void ExportPng(InteractionContext<Image<Rgba32>, Unit> interaction)
+    private async Task ExportPng(IInteractionContext<Image<Rgba32>, Unit> interaction)
     {
         if (ViewModel is null)
         {
             return;
         }
 
-        var dialog = new SaveFileDialog
+        var options = new FilePickerSaveOptions()
         {
-            DefaultExtension = "png",
-            InitialFileName = ViewModel?.SelectedStates[0].Image.State.Name ?? string.Empty,
+            DefaultExtension = ".png",
+            SuggestedFileType = FilePickerFileTypes.ImagePng,
+            SuggestedFileName = ViewModel?.SelectedStates[0].Image.State.Name ?? string.Empty,
+            FileTypeChoices = [FilePickerFileTypes.ImageAll]
         };
 
-        var args = new SaveFileDialogEvent(dialog, interaction.Input) { RoutedEvent = MainWindow.SaveFileEvent };
+        TaskCompletionSource tcs = new();
+        var args = new SaveFileDialogEvent(options, interaction.Input, tcs) { RoutedEvent = MainWindow.SaveFileEvent };
         RaiseEvent(args);
 
+        await tcs.Task;
         interaction.SetOutput(Unit.Default);
     }
 
-    private void Close(InteractionContext<RsiItemViewModel, Unit> interaction)
+    private void Close(IInteractionContext<RsiItemViewModel, Unit> interaction)
     {
         var args = new CloseRsiEvent(interaction.Input) {RoutedEvent = MainWindow.CloseRsiEvent};
         RaiseEvent(args);

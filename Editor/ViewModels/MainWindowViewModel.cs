@@ -14,6 +14,8 @@ using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Controls;
+using Avalonia.Input.Platform;
 using Avalonia.Logging;
 using CommunityToolkit.Mvvm.Input;
 using Editor.Extensions;
@@ -52,6 +54,13 @@ public partial class MainWindowViewModel : ViewModelBase
     private string? _copiedLicense;
     private string? _copiedCopyright;
 
+    public MainWindowViewModel(IClipboard? clipboard)
+    {
+        Clipboard = clipboard;
+    }
+
+    public MainWindowViewModel() { }
+
     public Preferences Preferences { get; } = Locator.Current.GetRequiredService<Preferences>();
 
     private RepositoryLicenses RepositoryLicenses { get; } = Locator.Current.GetRequiredService<RepositoryLicenses>();
@@ -59,7 +68,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private Task<RepositoryLicenses?> OnlineRepositoryLicenses { get; } = Locator.Current.GetRequiredService<Task<RepositoryLicenses?>>();
 
     private MetadataParser DmiParser { get; } = new();
-
+    
     private string? LastOpenedElement
     {
         get => _lastOpenedElement;
@@ -142,6 +151,7 @@ public partial class MainWindowViewModel : ViewModelBase
     public Interaction<Unit, string?> ChangeAllCopyrightsAction { get; } = new();
 
     public Interaction<string, (string Replace, string With)?> ReplaceAllStateNamesAction { get; } = new();
+    public IClipboard? Clipboard { get; set; }
 
     public void Reset()
     {
@@ -166,6 +176,7 @@ public partial class MainWindowViewModel : ViewModelBase
         if (!_openRsis.Remove(vm))
             return;
 
+        vm.Dispose();
         if (CurrentOpenRsi != vm)
             return;
 
@@ -402,34 +413,34 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private bool CanPaste()
     {
-        if (Application.Current?.Clipboard is not { } clipboard)
-            return false;
+        return Clipboard is not null;
 
+        // leaving the beneath for posterity's sake
         // Did you know that RelayCommand does not let you return a task in CanExecute
         // And that simply doing clipboard.GetTextAsync().Result locks up the program
         // But only on Linux!
         // Fantastic.
-        var task = Task.Run(() => clipboard.GetTextAsync());
-        task.Wait(); 
-
-        var text = task.Result;
-        return text == StatesClipboard || TryGetPasteInformation(text, out _, out _, out _);
+        // var task = Task.Run(() => clipboard.TryGetTextAsync());
+        // task.Wait();
+        //
+        // var text = task.Result;
+        // return text == StatesClipboard || TryGetPasteInformation(text ?? "", out _, out _, out _);
     }
-
+    
     [RelayCommand(CanExecute = nameof(CanPaste))]
     public async Task Paste()
     {
-        if (Application.Current?.Clipboard is not { } clipboard)
+        if (Clipboard is not { } clipboard)
             return;
 
-        var text = await clipboard.GetTextAsync();
+        var text = await Clipboard.TryGetTextAsync();
         if (text == StatesClipboard)
         {
             await PasteStates();
             return;
         }
 
-        TryPasteDmiUrl(text);
+        TryPasteDmiUrl(text ?? "");
     }
 
     public async Task ImportImage(string filePath)
@@ -601,7 +612,7 @@ public partial class MainWindowViewModel : ViewModelBase
         if (!CanCopyStatesRsi(out var rsi))
             return;
 
-        if (Application.Current?.Clipboard is { } clipboard)
+        if (Clipboard is { } clipboard)
             await clipboard.SetTextAsync(StatesClipboard);
 
         _copiedStates.Clear();
@@ -622,7 +633,7 @@ public partial class MainWindowViewModel : ViewModelBase
             foreach (var copy in _copiedStates)
             {
                 var copiedState = new RsiState(copy.State);
-                await CurrentOpenRsi.CreateNewState(new RsiImage(copiedState, copy.Preview));
+                await CurrentOpenRsi.CreateNewStateFromRsi(new RsiImage(copiedState, copy.Preview));
             }
 
             if (_copiedLicense != null && string.IsNullOrWhiteSpace(CurrentOpenRsi.License))
